@@ -28,7 +28,10 @@
   config:
     includeHarnessIdentity: false
     personaPrefix: ""
-    personaSuffix: Your working directory is {{cwd}}.
+    # personaSuffix 原本写 "Your working directory is <cwd>."，但 0.2.x 的
+    # dsh-agent-loop 只注册 provider / model 两个提示词变量，cwd 已不存在，
+    # 组装时抛 unknown prompt variable 让整个会话起不来。工作目录本来就由
+    # runtime context 的 "Current working directory" 行提供，这里不再重复。
 
 - id: dsh-purge
   inject: [systemPrompt, tools]
