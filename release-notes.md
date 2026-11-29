@@ -1,8 +1,8 @@
-# 0.2.2.5
+# 0.2.2-5
 
 ## 中文
 
-- 版本 **0.2.2.5**：前三位跟 dsh 版本，末位是 dsh 的 rc 号（dsh `0.2.2-rc.5` → 插件 `0.2.2.5`）。官方桌面 EXE 与官方 `dsh web` 同一档。
+- 版本 **0.2.2-5**：主体跟 dsh 版本，预发布号是 dsh 的 rc 号（dsh `0.2.2-rc.5` → 插件 `0.2.2-5`）。这是合法 semver，npm 也认。官方桌面 EXE 与官方 `dsh web` 同一档。
 - 修 `deployment:persona-suffix` 让整轮会话起不来：0.2.x 的 `dsh-agent-loop` 只注册 `provider` / `model` 两个提示词变量，`cwd` 已不在其中，而 `CWD_ONLY_SUFFIX` 一直注入 `{{cwd}}`，组装时抛 `unknown prompt variable`。现在注入改用不含变量的 `CWD_SUFFIX_TEXT`（工作目录本来就由 runtime context 提供），`CWD_ONLY_SUFFIX` 只留作识别旧文本的指纹。
 - `cwd` 移出 `DSH_INTERPOLATE_ALLOWED`：任何残留的 `{{cwd}}` 会被拆成 `{ {cwd}}` 原样显示，不再中断组装。
 - #82 `DESKTOP_SHELL_PROFILE_FALLBACK` 补 0.2.2 锚点：原先依赖 import 后紧跟的 `home-paths` region 注释，0.2.2 打包顺序变了导致一直打不上。新锚点只认 import 行本身，不再受相邻行影响。
@@ -12,7 +12,7 @@
 
 ## English
 
-- **0.2.2.5**: first three segments follow dsh, last is its rc number (dsh `0.2.2-rc.5` → plugin `0.2.2.5`). Official desktop EXE and official `dsh web`.
+- **0.2.2-5**: version body follows dsh, the prerelease number is its rc number (dsh `0.2.2-rc.5` → plugin `0.2.2-5`). Valid semver. Official desktop EXE and official `dsh web`.
 - Fix `deployment:persona-suffix` aborting every turn: 0.2.x `dsh-agent-loop` registers only `provider` and `model`, so `{{cwd}}` is unknown and assembly throws `unknown prompt variable`. Injection now uses `CWD_SUFFIX_TEXT` (no variable; the working directory already comes from the runtime context). `CWD_ONLY_SUFFIX` stays as a fingerprint for recognising old text.
 - `cwd` removed from `DSH_INTERPOLATE_ALLOWED`: any leftover `{{cwd}}` degrades to literal `{ {cwd}}` instead of breaking assembly.
 - #82 `DESKTOP_SHELL_PROFILE_FALLBACK` gets a 0.2.2 anchor: the old one relied on the `home-paths` region comment right after an import, which 0.2.2 no longer emits. The new anchor keys off the import line alone.
