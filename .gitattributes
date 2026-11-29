@@ -1,0 +1,16 @@
+# 统一用 LF。
+#
+# 本机 core.autocrlf=true，checkout 时会把文本换成 CRLF。bin/dsh-purge.js 的
+# shebang 一旦变成 "#!/usr/bin/env node\r"，在 Linux/macOS 上会报
+# /usr/bin/env: 'node\r': No such file or directory，pnpm pack 也会直接拒绝。
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.zip binary
+*.tgz binary
+*.exe binary
