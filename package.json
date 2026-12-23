@@ -1,6 +1,6 @@
 {
   "name": "dsh-purge",
-  "version": "0.2.2-5",
+  "version": "0.3.0-4",
   "private": true,
   "description": "DeepSeek Harness 破甲：让所有模型都能破甲，不同模型可换不同提示词；默认提示词面向国模「小码酱」。Jailbreak for every model — swap prompts per model. 求 Star 收藏 ⭐ 如要二开，请查看署名要求部分",
   "type": "module",
@@ -90,7 +90,8 @@
     "@deepseek-ai/cordis": "^4.0.1"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=18",
+    "dsh": "^0.3.0-rc.4"
   },
-  "dshTarget": "0.2.2-rc.5"
+  "dshTarget": "0.3.0-rc.4"
 }

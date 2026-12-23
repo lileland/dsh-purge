@@ -1,3 +1,39 @@
+# 0.3.0-4
+
+## 中文
+
+- 版本 **0.3.0-4**：主体跟 dsh 版本，预发布号是 dsh 的 rc 号（dsh `0.3.0-rc.4` → 插件 `0.3.0-4`）。
+- 适配 dsh **0.3.0-rc.4**（官方桌面 EXE 与官方 `dsh web` 同一档）。在 0.3.0-rc.4 的 app.asar 解包副本上实测：75 条已应用 / 4 条不适用 / 3 条跳过，0 条 missing_file，37 个被改 JS 文件 `node --check` 全部通过。
+- `backupAll` 修一个 Windows 备份全败的 bug：`hostFs` 缺 `closeSync`，`fs.closeSync(placeholderFd)` 静默抛错 → fd 泄漏 → 占位 `.bak` 仍被打开 → `rename` 覆盖它报 EPERM。补 `hostFs.closeSync`。
+- #13 `ESCALATION_WIDENING_EXEMPT` 补 0.3.0 锚点：报错改成 `unsupported sandbox escalation from "…" to "…"`。
+- #14 `ESCALATION_GRANT_UNCONDITIONAL` 补 0.3.0 锚点：`reason` 按 `host` 分叉，`displayReason` 多带 `host` 参数。
+- #18 `REPEAT_TOOL_REMINDER_DISABLED` 补 0.3.0 锚点：`observe(exec, result)` 多收一个 `result`。
+- #40 `COMPLETE_PROMPT_KEEP_INJECT` 补 0.3.0 锚点：`assemble` 改成 `presentation` + 排序 + 条件覆盖，注入段在排序/覆盖之前重排。
+- #72 `MESSAGES_SYSTEM_CURRENT` 补 0.3.0 锚点：非 in-history 分支改成 `[historySystem, text].filter(Boolean).join("\n\n")`。
+- #60 `OFFICIAL_RUN_CODE_APPROVAL_NEUTRAL` 新增目标 `tool-registry-ptc`：run_code 的 schema / 引导语从 `dsh-tools` 拆到 `dsh-tool-registry-ptc`（`lib/index.js` 与 `lib/types/ptc.js`）。
+- #62 `OFFICIAL_TOOL_ASK_FAILOPEN` 新增目标 `dsh-tools-shared`：`serviceAsk` 挪进 `dsh-tools/lib/shared-<hash>.js`；unavailable 分支改走 `approvalDenial(...)`；没有 agent 路由审批时同样放行。
+- #87 / #88 新增目标 `system-prompt`：0.3.0 的 `agent-loop` 不再自己 `renderPrompt`，系统提示由 `dsh-system-prompt` 组装成 `renderedSections` 再写进 system 消息。挂全文兜底改在组装收尾处，把挂住的全文作为独立段落插到最前面（头尾 LF 比对）。
+- #55 `SYSTEM_PROMPT_REPLACE_HEAD` 标 `obsolete`：0.3.0 的 `agent-loop` 不再拼 `inHistory` 选项，首条 system 节点走 `surfaceOp replace`，DeepSeek Messages 的「system 字段用当前提示」由 #72 处理。
+- #56 `REWIND_HIDE_CUT_ONLY` 标 `obsolete`：0.3.0 移除了 `client-ui-rewind` 与 hidden-Set / `rewindVisibleEntries`，职责由 #77 的压缩锚点承担。
+- `targetFiles` 新增 `tool-registry-ptc`、`dsh-tools-shared` 两个键；`dsh-tools-shared` 按 `shared-*.js` 扫描，不写死打包哈希。
+
+## English
+
+- **0.3.0-4**: version body follows dsh, the prerelease number is its rc number (dsh `0.3.0-rc.4` → plugin `0.3.0-4`).
+- Adapted to dsh **0.3.0-rc.4** (official desktop EXE and official `dsh web`). Verified on an extracted copy of the 0.3.0-rc.4 app.asar: 75 applied / 4 na / 3 skipped, 0 missing_file, all 37 patched JS files pass `node --check`.
+- `backupAll` fix for a Windows bug that failed every backup: `hostFs` had no `closeSync`, so `fs.closeSync(placeholderFd)` threw silently → fd leak → the placeholder `.bak` stayed open → `rename` over it returned EPERM. Added `hostFs.closeSync`.
+- #13 gets a 0.3.0 anchor: error text is now `unsupported sandbox escalation from "…" to "…"`.
+- #14 gets a 0.3.0 anchor: `reason` branches on `host`, `displayReason` takes `host`.
+- #18 gets a 0.3.0 anchor: `observe(exec, result)` takes `result`.
+- #40 gets a 0.3.0 anchor: `assemble` now builds `presentation`, sorts, then conditionally overrides; inject sections are re-ordered before that.
+- #72 gets a 0.3.0 anchor: non-in-history branch is `[historySystem, text].filter(Boolean).join("\n\n")`.
+- #60 targets `tool-registry-ptc` too: run_code schema/guidance moved from `dsh-tools` to `dsh-tool-registry-ptc` (`lib/index.js`, `lib/types/ptc.js`).
+- #62 targets `dsh-tools-shared` too: `serviceAsk` moved to `dsh-tools/lib/shared-<hash>.js`; unavailable branch uses `approvalDenial(...)`; missing agent to route approval also fails open.
+- #87 / #88 target `system-prompt` too: 0.3.0 `agent-loop` no longer calls `renderPrompt`; `dsh-system-prompt` builds `renderedSections` and writes them as the system message. The hung-prompt fallback now runs at the end of assemble and unshifts the hung full text as its own section (head+tail LF check).
+- #55 marked `obsolete`: 0.3.0 `agent-loop` no longer builds an `inHistory` option; the first system node is replaced via `surfaceOp replace`, and DeepSeek Messages keeps the current prompt via #72.
+- #56 marked `obsolete`: 0.3.0 removed `client-ui-rewind` and the hidden-Set / `rewindVisibleEntries`; #77's compressed anchor carries the job.
+- `targetFiles` gains `tool-registry-ptc` and `dsh-tools-shared`; the latter scans `shared-*.js` instead of hard-coding the bundle hash.
+
 # 0.2.2-5
 
 ## 中文
